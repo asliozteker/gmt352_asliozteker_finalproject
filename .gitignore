@@ -1,0 +1,12 @@
+# Course assignment guidelines PDF (kept local)
+Complex_Engineering_Final_Project.pdf
+
+# Python / OS / Editor temporary files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp
+*.bak
