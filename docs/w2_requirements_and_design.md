@@ -75,7 +75,9 @@ Expanding the Week 1 baseline, the refined Week 2 requirements specify concrete 
 
 ---
 
-## 5. Entity-Relationship Model and Data Dictionary
+## 5. Entity-Relationship (ER) Diagram and Data Dictionary
+
+![ER Diagram - Amsterdam Sidewalk Accessibility](../diagrams/er_diagram.png)
 
 The conceptual database schema consists of **five core entities** normalized to 3NF:
 
@@ -93,3 +95,30 @@ The conceptual database schema consists of **five core entities** normalized to 
 3. `SystemUser (1)` **reports** `(0..*) AccessibilityBarrier` - A user may report zero or many barriers; each barrier record references one primary reporter.
 4. `SystemUser (1)` **inspects** `(0..*) MaintenanceTicket` - A municipal field inspector may handle zero or many maintenance tickets; each ticket is assigned to one responsible inspector.
 5. `AccessibilityBarrier (1)` **triggers** `(0..*) MaintenanceTicket` - A minor or unconfirmed barrier may have zero tickets, while a recurring defect can generate multiple tickets over time.
+
+---
+
+## 6. Supporting UML Design Diagrams
+
+Three complementary UML diagrams were created to support the conceptual design from functional, behavioral, and interaction perspectives.
+
+### 6.1 Use-Case Diagram
+
+![Use-Case Diagram - Amsterdam Sidewalk Accessibility](../diagrams/use_case_diagram.png)
+
+- **Purpose:** Defines functional requirements and actor responsibilities inside the `Amsterdam Sidewalk Accessibility GIS` system boundary.
+- **UML Notation Used:** Actor generalization (`Citizen / Volunteer` and `Accessibility Advocate` generalize to `Registered User`), use-case generalization (`Submit New Barrier Report` and `Vote on Existing Barrier` generalize to `Audit Sidewalk Barrier`), mandatory `<<Include>>` relationships (`Validate Location & Nearest Street`, `Manage Maintenance Ticket`), and optional `<<Extend>>` relationships with explicit `extension points` (`Photo / Tag Details`, `Export SDG Report`).
+
+### 6.2 State-Machine Diagram (`MaintenanceTicket` Lifecycle)
+
+![State-Machine Diagram - MaintenanceTicket Lifecycle](../diagrams/state_machine_diagram.png)
+
+- **Purpose:** Models the complete operational lifecycle of a `MaintenanceTicket`, ensuring crowdsourced barrier observations are verified before repair resources are allocated (based on Saha et al., 2019).
+- **UML Notation Used:** Initial and final states, internal `entry /` and `exit /` actions, event triggers with guard conditions (`[agree > disagree OR severity >= 4]`, `[barrierNotFound]`, `[repairRequired]`, `[defectRemains]`, `[accessible == true]`), and a composite state (`InRepair`) containing the nested sub-states `CrewAssigned`, `WorkInProgress`, and `PostRepairCheck`.
+
+### 6.3 Sequence Diagram (Submit and Validate Sidewalk Barrier)
+
+![Sequence Diagram - Submit and Validate Sidewalk Barrier](../diagrams/sequence_diagram.png)
+
+- **Purpose:** Shows the time-ordered interaction between the user, map interface, barrier service, spatial database, and ticket service during barrier submission and validation.
+- **UML Notation Used:** Actor and object lifelines (`:WebMapUI`, `:BarrierService`, `:SpatialDB`, `:TicketService`), vertical activation bars, numbered synchronous and return messages (`1:` to `1.4:`), self-calls (`1.1: validateInput()`, `1.3.2: checkSeverityOrConsensus()`), and an `alt` combined fragment separating valid Amsterdam street matches from out-of-bounds or invalid inputs.
