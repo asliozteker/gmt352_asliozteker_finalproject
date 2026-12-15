@@ -45,7 +45,8 @@ The designed GIS database supports quantitative, repeatable metrics for Indicato
 - **Title:** Project Sidewalk: A Web-based Crowdsourcing Tool for Collecting Sidewalk Accessibility Data at Scale
 - **Authors:** Manaswi Saha, Michael Saugstad, Hanuma Teja Maddali, Aileen Zeng, Ryan Holland, Steven Bower, Aditya Dash, Sage Chen, Anthony Li, Kotaro Hara, and Jon E. Froehlich
 - **Venue:** Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems (CHI '19), ACM, 2019 (Indexed in Scopus)
-- **DOI:** `10.1145/3290605.3300292`
+- **Scopus Link:** [View on Scopus (DOI: 10.1145/3290605.3300292)](https://www.scopus.com/results/results.uri?s=DOI%2810.1145%2F3290605.3300292%29)
+- **DOI:** [https://doi.org/10.1145/3290605.3300292](https://doi.org/10.1145/3290605.3300292)
 
 ### Summary of the Paper
 Saha et al. (2019) developed and evaluated Project Sidewalk, a web-based crowdsourcing platform that allows volunteers and crowdworkers to inspect city sidewalks remotely through street-level imagery. The platform defines five primary label categories (`CurbRamp`, `NoCurbRamp`, `Obstacle`, `SurfaceProblem`, and `NoSidewalk`) together with a 1-5 severity rating scale. In a large-scale deployment evaluation, the authors examined individual labeling accuracy, common causes of labeling errors, and the effect of majority voting on overall data quality.

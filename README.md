@@ -2,9 +2,7 @@
 
 **Course:** GMT 352 - Geographical Information Systems (Final Project)  
 **Name/Surname:** Aslı Özteker  
-**Institution:** Hacettepe University, Faculty of Engineering, Department of Geomatics Engineering  
-**Instructor:** Dr. Berk Anbaroğlu  
-**Study Area:** Amsterdam, Netherlands
+
 
 ---
 
@@ -49,7 +47,9 @@ Municipal field audits produce accurate ground records, but repeating manual ins
 
 ## 2. Scopus Literature Integration
 
-- **Selected Paper:** Saha, M., Saugstad, M., Maddali, H. T., Zeng, A., Holland, R., Bower, S., Dash, A., Chen, S., Li, A., Hara, K., & Froehlich, J. E. (2019). *Project Sidewalk: A Web-based Crowdsourcing Tool for Collecting Sidewalk Accessibility Data at Scale*. Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems (CHI '19), ACM. DOI: `10.1145/3290605.3300292` (Indexed in Scopus).
+- **Selected Paper:** Saha, M., Saugstad, M., Maddali, H. T., Zeng, A., Holland, R., Bower, S., Dash, A., Chen, S., Li, A., Hara, K., & Froehlich, J. E. (2019). *Project Sidewalk: A Web-based Crowdsourcing Tool for Collecting Sidewalk Accessibility Data at Scale*. Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems (CHI '19), ACM.
+  - **Scopus Link:** [View on Scopus (DOI: 10.1145/3290605.3300292)](https://www.scopus.com/results/results.uri?s=DOI%2810.1145%2F3290605.3300292%29)
+  - **DOI:** [https://doi.org/10.1145/3290605.3300292](https://doi.org/10.1145/3290605.3300292)
 
 **How the findings are utilized in the design:**
 1. **Individual raw labeling accuracy (71.7%, SD = 13.0%) and false positives:** Volunteers sometimes confuse shadows, utility covers, or driveways with sidewalk barriers. Raw reports are therefore never sent directly to repair crews; the schema includes `validation_status` on `AccessibilityBarrier` and a municipal `FieldVerification` stage (with a `Rejected` state) in `MaintenanceTicket`.
@@ -78,7 +78,24 @@ Full Week 1 analysis is available in [docs/w1_problem_sdg_legal_ethics.md](docs/
   - **Municipal Field Inspector**: Conducts on-site verification, rejects false positives, calibrates repair priority, and tracks `MaintenanceTicket` progress until resolved.
   - **Urban Planner / GIS Analyst**: Analyzes neighborhood barrier density, destination proximity gaps, and SDG Indicator 11.7.1 metrics.
   - **System Administrator**: Synchronizes open sidewalk and place layers and manages user roles.
-- **Requirements Summary (I and II):** Spatial geometries stored in `EPSG:4326` (`LineString` and `Point`) with metric evaluation in `EPSG:28992` / `geography`, automatic bounds checking and nearest-street snapping, five-category barrier taxonomy with 1-5 severity constraints, majority-vote triage, strict ticket lifecycle states, spatial (`GIST`) and key (`B-Tree`) indexing, and GDPR-compliant pseudonymous user storage.
+### Requirements Summary Table (Requirements I and II)
+
+| ID | Type | Stage | Requirement Summary |
+| :--- | :--- | :--- | :--- |
+| **FR-01** | Functional | W1 / W2 | Store Amsterdam `StreetSegment` (`LineString`, `EPSG:4326`) with length and grade, and `PublicDestination` (`Point`, `EPSG:4326`) linked to nearest `street_id`. |
+| **FR-02** | Functional | W1 / W2 | Classify `AccessibilityBarrier` using the five Project Sidewalk barrier types (`CurbRamp`, `NoCurbRamp`, `Obstacle`, `SurfaceProblem`, `NoSidewalk`) with a 1-5 `severity` rating. |
+| **FR-03** | Functional | W1 / W2 | Verify submitted barrier coordinates against Amsterdam bounds and snap valid points to the nearest `StreetSegment`; reject invalid or out-of-bounds submissions. |
+| **FR-04** | Functional | W1 / W2 | Record `agree_count`, `disagree_count`, and `validation_status` (`Pending`, `CommunityVerified`, `Disputed`, `FieldConfirmed`, `Rejected`) to support majority-vote quality control. |
+| **FR-05** | Functional | W2 | Route barriers meeting `agree_count > disagree_count OR severity >= 4` to municipal `FieldVerification` via `MaintenanceTicket`. |
+| **FR-06** | Functional | W1 / W2 | Enforce valid `MaintenanceTicket` lifecycle transitions (`Open` -> `FieldVerification` -> `Rejected` or `InRepair` -> `Resolved`) with `created_at`, `verified_at`, and `resolved_at` timestamps. |
+| **FR-07** | Functional | W2 | Execute spatial proximity queries (`ST_DWithin`) to detect unresolved high-severity barriers near transit stops, healthcare centers, schools, and parks. |
+| **FR-08** | Functional | W1 / W2 | Compute neighborhood and city-level barrier-free street ratios (`ST_Length`) and barrier density per kilometer for SDG Indicator 11.7.1 reporting. |
+| **NFR-01** | Non-Functional | W1 / W2 | Ensure GDPR compliance by storing no personal disability profiles, medical data, email addresses, or home addresses (`SystemUser` remains pseudonymous). |
+| **NFR-02** | Non-Functional | W1 / W2 | Store geometries in `EPSG:4326` for OGC/GeoJSON interoperability and use `geography` or `EPSG:28992` (Amersfoort / RD New) for metric length and distance calculations. |
+| **NFR-03** | Non-Functional | W2 | Create spatial (`GIST`) indexes on geometry columns and `B-Tree` indexes on foreign keys for responsive spatial queries. |
+| **NFR-04** | Non-Functional | W1 / W2 | Enforce primary keys, foreign keys, `NOT NULL` rules, domain checks, and chronological timestamp constraints (`resolved_at >= verified_at >= created_at`). |
+| **NFR-05** | Non-Functional | W1 / W2 | Maintain a 3NF schema across five core tables, keeping `neighborhood_name` as an indexed attribute for scalable neighborhood aggregations. |
+| **NFR-06** | Non-Functional | W2 | Include CC0 1.0 (Project Sidewalk) and ODbL (`OpenStreetMap contributors`) attribution in exported spatial summaries and SDG reports. |
 
 Full Week 2 specifications, use-case descriptions, and the data dictionary are documented in [docs/w2_requirements_and_design.md](docs/w2_requirements_and_design.md).
 
